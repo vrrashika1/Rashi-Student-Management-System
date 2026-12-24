@@ -1,5 +1,6 @@
 <?php
 require_once __DIR__ . '/includes/data.php';
+require_once __DIR__ . '/includes/db.php';
 
 $pageTitle  = 'Add Student';
 $topbarText = 'Add New Student';
@@ -39,23 +40,31 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             }
         }
 
-        $newStudent = [
-            'id'              => $nextId,
-            'roll_number'     => $formData['roll_number'],
-            'register_number' => $formData['register_number'],
-            'student_name'    => $formData['student_name'],
-            'email'           => $formData['email'],
-            'phone'           => $formData['phone'],
-            'admission_date'  => $formData['admission_date'],
-            'gender'          => $formData['gender'],
-            'department'      => $formData['department'],
-            'year'            => $formData['year'],
-            'course_id'       => (int)$formData['course_id'],
-            'address'         => $formData['address'],
-        ];
+        
+        $sql = "INSERT INTO students
+(roll_number, register_no, student_name, email, phone, admission_date, gender, department, year, course_id, address)
+VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
 
-        $_SESSION['students'][] = $newStudent;
-        $submittedStudent = $newStudent;
+$stmt = mysqli_prepare($conn, $sql);
+
+mysqli_stmt_bind_param(
+    $stmt,
+    "sssssssssis",
+    $formData['roll_number'],
+    $formData['register_number'],
+    $formData['student_name'],
+    $formData['email'],
+    $formData['phone'],
+    $formData['admission_date'],
+    $formData['gender'],
+    $formData['department'],
+    $formData['year'],
+    $formData['course_id'],
+    $formData['address']
+);
+
+mysqli_stmt_execute($stmt);
+mysqli_stmt_close($stmt);
 
         // Clear form for next entry
         $formData = [

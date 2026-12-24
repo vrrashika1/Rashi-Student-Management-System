@@ -1,5 +1,6 @@
 <?php
 require_once __DIR__ . '/includes/data.php';
+require_once __DIR__ . '/includes/db.php';
 
 $pageTitle  = 'Student List';
 $topbarText = 'Student Directory';
@@ -9,35 +10,35 @@ $message = '';
 
 // Handle POST Delete
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['delete_id'])) {
-    $deleteId = (int)$_POST['delete_id'];
-    $_SESSION['students'] = array_values(array_filter(
-        $_SESSION['students'],
-        fn($s) => (int)$s['id'] !== $deleteId
-    ));
-    $message = 'Student record removed from session.';
+
+    $deleteId = (int) $_POST['delete_id'];
+
+    $sql = "DELETE FROM students WHERE id = ?";
+    $stmt = mysqli_prepare($conn, $sql);
+
+    mysqli_stmt_bind_param($stmt, "i", $deleteId);
+
+    if (mysqli_stmt_execute($stmt)) {
+        $message = 'Student record deleted successfully!';
+    } else {
+        $message = 'Unable to delete student record.';
+    }
+
+    mysqli_stmt_close($stmt);
 }
 
 $search     = trim($_GET['search'] ?? '');
 $deptFilter = trim($_GET['department'] ?? 'All');
 $yearFilter = trim($_GET['year'] ?? 'All');
 
-$filteredStudents = array_filter($_SESSION['students'], function ($s) use ($search, $deptFilter, $yearFilter) {
-    if ($deptFilter !== 'All' && $s['department'] !== $deptFilter) return false;
-    if ($yearFilter !== 'All' && $s['year'] !== $yearFilter) return false;
-    if ($search !== '') {
-        $needle = strtolower($search);
-        $haystack = strtolower(
-            $s['roll_number'] . ' ' .
-            $s['register_number'] . ' ' .
-            $s['student_name'] . ' ' .
-            $s['email'] . ' ' .
-            $s['phone'] . ' ' .
-            get_course_name((int)$s['course_id'])
-        );
-        if (strpos($haystack, $needle) === false) return false;
-    }
-    return true;
-});
+$sql = "SELECT * FROM students ORDER BY id DESC";
+$result = mysqli_query($conn, $sql);
+
+$filteredStudents = [];
+
+while ($row = mysqli_fetch_assoc($result)) {
+    $filteredStudents[] = $row;
+}
 
 include __DIR__ . '/includes/header.php';
 ?>
@@ -100,7 +101,7 @@ include __DIR__ . '/includes/header.php';
           <?php foreach ($filteredStudents as $student): ?>
             <tr>
               <td class="font-mono fw-semibold"><?= h($student['roll_number']) ?></td>
-              <td class="font-mono"><?= h($student['register_number']) ?></td>
+              <td class="font-mono"><?= h($student['register_no']) ?></td>
               <td class="fw-semibold"><?= h($student['student_name']) ?></td>
               <td><?= h($student['email']) ?></td>
               <td class="font-mono"><?= h($student['phone']) ?></td>
