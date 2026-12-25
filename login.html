@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin Login — Rashi Student Management System</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+    <link href="css/style.css" rel="stylesheet" />
+  </head>
+  <body data-page="login">
+    <div class="login-shell">
+      <div class="login-visual">
+        <img src="images/campus-banner.jpg" alt="Modern university campus building" />
+        <div class="login-visual-content">
+          <div class="d-inline-flex align-items-center gap-2 mb-3">
+            <img src="images/college-crest.jpg" alt="Rashi Academic Crest" style="width:40px;height:40px;border-radius:10px;background:#fff;padding:3px;position:static;" />
+            <span class="fw-semibold fs-5">Rashi College Portal</span>
+          </div>
+          <h1 class="fw-bold mb-3" style="font-size:2.2rem;letter-spacing:-0.02em;line-height:1.15;">
+            Academic records, admissions, and courses in one place.
+          </h1>
+          <p class="mb-0" style="color:rgba(255,255,255,0.84);font-size:0.98rem;">
+            Manage enrolled students, department distributions, and degree programs from a clean, responsive administrative workspace.
+          </p>
+        </div>
+      </div>
+
+      <div class="login-form-pane">
+        <div class="login-card">
+          <div class="d-flex align-items-center gap-3 mb-4">
+            <img src="images/college-crest.jpg" alt="Rashi crest" width="44" height="44" class="rounded-3 border" style="object-fit:contain;padding:2px;" />
+            <div>
+              <h2 class="h5 fw-bold mb-0">Admin Sign In</h2>
+              <p class="small text-muted mb-0">Rashi - Student Management System</p>
+            </div>
+          </div>
+
+          <form id="loginForm" class="needs-validation" novalidate>
+            <div class="mb-3">
+              <label for="loginEmail" class="form-label">Email Address</label>
+              <div class="input-group">
+                <span class="input-group-text bg-light"><i class="bi bi-envelope text-muted"></i></span>
+                <input type="email" class="form-control" id="loginEmail" value="admin@rashi.edu" placeholder="admin@rashi.edu" required />
+                <div class="invalid-feedback">Please enter a valid admin email address.</div>
+              </div>
+            </div>
+
+            <div class="mb-3">
+              <label for="loginPassword" class="form-label">Password</label>
+              <div class="input-group">
+                <span class="input-group-text bg-light"><i class="bi bi-lock text-muted"></i></span>
+                <input type="password" class="form-control" id="loginPassword" value="admin123" placeholder="Enter password" minlength="4" required />
+                <div class="invalid-feedback">Password must be at least 4 characters.</div>
+              </div>
+            </div>
+
+            <div class="d-flex align-items-center justify-content-between mb-4">
+              <div class="form-check">
+                <input class="form-check-input" type="checkbox" id="rememberMe" checked />
+                <label class="form-check-label small text-muted" for="rememberMe">Remember session</label>
+              </div>
+              <a href="index.html" class="small text-decoration-none">Open Dashboard</a>
+            </div>
+
+            <button type="submit" class="btn btn-primary w-100 py-2 fw-semibold">
+              Sign In to Dashboard
+            </button>
+          </form>
+
+          <hr class="my-4" />
+          <p class="small text-muted mb-0 text-center">
+            Demo access: <span class="font-mono text-dark">admin@rashi.edu</span> / <span class="font-mono text-dark">admin123</span><br />
+            Static frontend mode — no backend connection required.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/script.js"></script>
+  </body>
+</html>
