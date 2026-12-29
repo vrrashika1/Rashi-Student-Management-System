@@ -31,7 +31,7 @@
                 </li>
 
                 <li class="nav-item">
-                    <a class="nav-link" href="edit-student.php">Edit Student</a>
+                    <a class="nav-link" href="edit_student.php">Edit Student</a>
                 </li>
 
                 <li class="nav-item">
@@ -43,7 +43,7 @@
                 </li>
 
                 <li class="nav-item">
-                    <a class="nav-link" href="login.php">Sign Out</a>
+                    <a class="nav-link" href="logout.php">Sign Out</a>
                 </li>
 
             </ul>

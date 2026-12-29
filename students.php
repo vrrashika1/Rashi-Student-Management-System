@@ -1,6 +1,6 @@
 <?php
+require_once __DIR__ . '/includes/auth.php';
 require_once __DIR__ . '/includes/data.php';
-require_once __DIR__ . '/includes/db.php';
 
 $pageTitle  = 'Student List';
 $topbarText = 'Student Directory';
@@ -54,7 +54,12 @@ include __DIR__ . '/includes/header.php';
   <form method="GET" action="students.php" class="p-4 border-bottom">
     <div class="row g-3 align-items-center">
       <div class="col-md-5">
-        <input type="text" class="form-control" name="search" value="<?= h($search) ?>" placeholder="Search by roll no., register no., name, email, phone..." />
+        <input type="text"
+       class="form-control"
+       id="studentSearch"
+       name="search"
+       value="<?= h($search) ?>"
+       placeholder="Search by roll no., register no., name, email, phone..." />
       </div>
       <div class="col-6 col-md-3">
         <select class="form-select" name="department" onchange="this.form.submit()">
@@ -92,7 +97,7 @@ include __DIR__ . '/includes/header.php';
           <th class="text-end">Actions</th>
         </tr>
       </thead>
-      <tbody>
+      <tbody id="studentTableBody">
         <?php if (empty($filteredStudents)): ?>
           <tr>
             <td colspan="8" class="text-center py-5 text-muted">No matching students found.</td>
@@ -108,12 +113,33 @@ include __DIR__ . '/includes/header.php';
               <td class="font-mono"><?= h($student['admission_date']) ?></td>
               <td><?= h(get_course_name((int)$student['course_id'])) ?></td>
               <td class="text-end text-nowrap">
-                <a href="edit-student.php?id=<?= (int)$student['id'] ?>" class="btn btn-sm btn-outline-primary">Edit</a>
-                <form method="POST" action="students.php" class="d-inline" onsubmit="return confirm('Remove this student record?');">
-                  <input type="hidden" name="delete_id" value="<?= (int)$student['id'] ?>" />
-                  <button type="submit" class="btn btn-sm btn-outline-danger">Delete</button>
-                </form>
-              </td>
+
+    <a href="view_student.php?id=<?= (int)$student['id'] ?>"
+       class="btn btn-sm btn-outline-info">
+       View
+    </a>
+
+    <a href="edit_student.php?id=<?= (int)$student['id'] ?>"
+       class="btn btn-sm btn-outline-primary">
+       Edit
+    </a>
+
+    <form method="POST" action="students.php"
+          class="d-inline"
+          onsubmit="return confirm('Are you sure you want to delete this student?');">
+
+        <input type="hidden" name="delete_id"
+               value="<?= (int)$student['id'] ?>">
+
+        <button type="submit"
+                class="btn btn-sm btn-outline-danger">
+            Delete
+        </button>
+
+    </form>
+
+</td>
+
             </tr>
           <?php endforeach; ?>
         <?php endif; ?>
@@ -122,4 +148,42 @@ include __DIR__ . '/includes/header.php';
   </div>
 </div>
 
+<script>
+const searchBox = document.getElementById('studentSearch');
+const tableBody = document.getElementById('studentTableBody');
+
+let searchTimer;
+
+searchBox.addEventListener('input', function () {
+
+    clearTimeout(searchTimer);
+
+    searchTimer = setTimeout(async function () {
+
+        const searchValue = searchBox.value;
+
+        try {
+            const response = await fetch(
+                'includes/search_students.php?search=' +
+                encodeURIComponent(searchValue)
+            );
+
+            if (!response.ok) {
+                throw new Error('Search failed');
+            }
+
+            const result = await response.text();
+
+            tableBody.innerHTML = result.trim() !== ''
+                ? result
+                : '<tr><td colspan="8" class="text-center py-5 text-muted">No matching students found.</td></tr>';
+
+        } catch (error) {
+            console.error(error);
+        }
+
+    }, 300);
+
+});
+</script>
 <?php include __DIR__ . '/includes/footer.php'; ?>

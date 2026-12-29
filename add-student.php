@@ -1,12 +1,14 @@
 <?php
+require_once __DIR__ . '/includes/auth.php';
 require_once __DIR__ . '/includes/data.php';
-require_once __DIR__ . '/includes/db.php';
 
 $pageTitle  = 'Add Student';
 $topbarText = 'Add New Student';
 $activePage = 'add-student';
 
 $errors = [];
+$photoName = '';
+$photoExtension = '';
 $submittedStudent = null;
 
 $formData = [
@@ -31,9 +33,54 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     // Validate all fields, uniqueness of Roll & Register No., phone starting with 6-9, and date
     $errors = validate_student_post($formData, $_SESSION['students']);
+    // Student photo validation
+if (isset($_FILES['student_photo']) && $_FILES['student_photo']['error'] !== UPLOAD_ERR_NO_FILE) {
+
+    $photo = $_FILES['student_photo'];
+
+    if ($photo['error'] !== UPLOAD_ERR_OK) {
+        $errors['student_photo'] = 'Photo upload failed.';
+    } elseif ($photo['size'] > 2 * 1024 * 1024) {
+        $errors['student_photo'] = 'Photo must be under 2 MB.';
+    } else {
+        $finfo = new finfo(FILEINFO_MIME_TYPE);
+        $mime = $finfo->file($photo['tmp_name']);
+
+        $allowedTypes = [
+            'image/jpeg' => 'jpg',
+            'image/png'  => 'png'
+        ];
+
+        if (!isset($allowedTypes[$mime])) {
+            $errors['student_photo'] = 'Only JPG and PNG files are allowed.';
+        } else {
+            $photoExtension = $allowedTypes[$mime];
+        }
+    }
+}
 
     if (empty($errors)) {
-        $nextId = 1;
+      if (
+    isset($_FILES['student_photo']) &&
+    $_FILES['student_photo']['error'] === UPLOAD_ERR_OK
+) {
+    $photoName = bin2hex(random_bytes(16)) . '.' . $photoExtension;
+
+    $uploadDir = __DIR__ . '/uploads/';
+
+    if (!is_dir($uploadDir)) {
+        mkdir($uploadDir, 0755, true);
+    }
+
+    if (!move_uploaded_file(
+        $_FILES['student_photo']['tmp_name'],
+        $uploadDir . $photoName
+    )) {
+        $errors['student_photo'] = 'Unable to save uploaded photo.';
+    }
+}
+        if (empty($errors)) {
+          $nextId = 1;
         foreach ($_SESSION['students'] as $s) {
             if ((int)$s['id'] >= $nextId) {
                 $nextId = (int)$s['id'] + 1;
@@ -41,32 +88,46 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         }
 
         
-        $sql = "INSERT INTO students
-(roll_number, register_no, student_name, email, phone, admission_date, gender, department, year, course_id, address)
-VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
+        
+$courseName = get_course_name((int)$formData['course_id']);
+$courseId = (int)$formData['course_id'];
+
+$sql = "INSERT INTO students
+(roll_number, register_no, student_name, email, phone, course, year, admission_date, gender, department, course_id, address, photo)
+VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
 
 $stmt = mysqli_prepare($conn, $sql);
 
 mysqli_stmt_bind_param(
     $stmt,
-    "sssssssssis",
+    "ssssssssssiss",
     $formData['roll_number'],
     $formData['register_number'],
     $formData['student_name'],
     $formData['email'],
     $formData['phone'],
+    $courseName,
+    $formData['year'],
     $formData['admission_date'],
     $formData['gender'],
     $formData['department'],
-    $formData['year'],
-    $formData['course_id'],
-    $formData['address']
+    $courseId,
+    $formData['address'],
+    $photoName
 );
 
-mysqli_stmt_execute($stmt);
+if (!mysqli_stmt_execute($stmt)) {
+    $errors['database'] = 'Database Error: ' . mysqli_stmt_error($stmt);
+}
+
+if (empty($errors)) {
+    $submittedStudent = $formData;
+}
+
 mysqli_stmt_close($stmt);
 
         // Clear form for next entry
+        if ($submittedStudent !== null) {
         $formData = [
             'roll_number'     => '',
             'register_number' => '',
@@ -82,6 +143,8 @@ mysqli_stmt_close($stmt);
         ];
     }
 }
+}
+}
 
 include __DIR__ . '/includes/header.php';
 ?>
@@ -94,7 +157,12 @@ include __DIR__ . '/includes/header.php';
     </p>
   </div>
 
-  <?php if (!empty($errors)): ?>
+  <?php if ($submittedStudent !== null): ?>
+    <div class="alert alert-success">
+        Student added successfully!
+    </div>
+<?php endif; ?>
+<?php if (!empty($errors)): ?>
     <div class="alert alert-danger mb-4" role="alert">
       <div class="fw-bold mb-2">
         <i class="bi bi-exclamation-triangle me-1"></i> Validation failed — please correct the following:
@@ -126,12 +194,12 @@ include __DIR__ . '/includes/header.php';
         <div class="col-md-6"><strong>Address:</strong> <?= h($submittedStudent['address']) ?></div>
       </div>
       <div class="mt-3">
-        <a href="students.php" class="btn btn-sm btn-success">View in Student List</a>
+        <a href="student.php" class="btn btn-sm btn-success">View in Student List</a>
       </div>
     </div>
   <?php endif; ?>
 
-  <form method="POST" action="add-student.php" novalidate>
+  <form method="POST" action="add-student.php" enctype="multipart/form-data" novalidate>
     <div class="row g-3">
       <div class="col-md-4">
         <label for="roll_number" class="form-label">Roll Number * <span class="text-muted small">(Unique)</span></label>
@@ -297,11 +365,23 @@ include __DIR__ . '/includes/header.php';
         ><?= h($formData['address']) ?></textarea>
         <?php if (isset($errors['address'])): ?>
           <div class="invalid-feedback"><?= h($errors['address']) ?></div>
-        <?php endif; ?>
+        <?php endif; ?>      
+      </div>
+      <div class="col-md-6">
+        <label for="student_photo" class="form-label">Student Photo</label>
+        <input
+          type="file"
+          class="form-control"
+          id="student_photo"
+          name="student_photo"
+          accept=".jpg,.jpeg,.png"
+        />
+        <div class="form-text">
+          Only JPG and PNG files. Maximum size: 2 MB.
+        </div>
       </div>
     </div>
-
-    <div class="d-flex flex-wrap gap-2 justify-content-end mt-4 pt-3 border-top">
+<div class="d-flex flex-wrap gap-2 justify-content-end mt-4 pt-3 border-top">
       <a href="add-student.php" class="btn btn-outline-secondary px-4">Reset</a>
       <button type="submit" class="btn btn-primary px-4">
         <i class="bi bi-check2-circle me-1"></i> Submit Student (POST)

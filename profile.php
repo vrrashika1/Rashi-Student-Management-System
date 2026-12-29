@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/includes/auth.php';
 require_once __DIR__ . '/includes/data.php';
 
 $pageTitle  = 'Admin Profile';
@@ -12,7 +13,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $name  = trim($_POST['name'] ?? '');
     $email = trim($_POST['email'] ?? '');
     $role  = trim($_POST['role'] ?? '');
-    $dept  = trim($_POST['department'] ?? '');
+    $department = trim($_POST['department'] ?? '');
     $phone = trim($_POST['phone'] ?? '');
 
     if ($name === '' || !filter_var($email, FILTER_VALIDATE_EMAIL)) {
@@ -39,7 +40,7 @@ include __DIR__ . '/includes/header.php';
       <img src="images/admin-avatar.jpg" alt="Admin portrait" class="profile-avatar-lg" />
       <div class="pb-1">
         <h2 class="h5 fw-bold mb-0"><?= h($admin['name']) ?></h2>
-        <div class="small text-muted"><?= h($admin['role']) ?> · <?= h($admin['email']) ?></div>
+        <div class="small text-muted"><?= h($admin['role'] ?? '') ?> · <?= h($admin['email']) ?></div>
       </div>
     </div>
   </div>
@@ -62,15 +63,15 @@ include __DIR__ . '/includes/header.php';
       </div>
       <div class="col-md-4">
         <label class="form-label">Designation</label>
-        <input type="text" class="form-control" name="role" value="<?= h($admin['role']) ?>" />
+        <input type="text" class="form-control" name="role" value="<?= h($admin['role'] ?? '') ?>" />
       </div>
       <div class="col-md-4">
         <label class="form-label">Department</label>
-        <input type="text" class="form-control" name="department" value="<?= h($admin['department']) ?>" />
+        <input type="text" class="form-control" name="department" value="<?= h($admin['department'] ?? '') ?>" />
       </div>
       <div class="col-md-4">
         <label class="form-label">Phone Number</label>
-        <input type="tel" class="form-control font-mono" name="phone" value="<?= h($admin['phone']) ?>" maxlength="10" />
+        <input type="tel" class="form-control font-mono" name="phone" value="<?= h($admin['phone'] ?? '') ?>" maxlength="10" />
       </div>
     </div>
     <div class="mt-4">

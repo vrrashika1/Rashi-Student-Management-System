@@ -1,42 +1,46 @@
-# Rashi - Student Management System (Static Frontend)
+# Rashi - Student Management System
 
-A complete, responsive college mini-project frontend built with **HTML5**, **CSS3**, **Bootstrap 5.3**, **Bootstrap Icons**, and **vanilla JavaScript**.
+## Project Description
+Rashi - Student Management System is a web-based application developed to manage student records and course details efficiently.
 
-No PHP, backend server, or database connection is required. Demo records are persisted locally in your browser using `localStorage`.
+## Features
+- Admin Login
+- Student Management
+- Add New Student
+- View Student Details
+- Edit Student Details
+- Delete Student Records
+- Course Management
+- Admin Profile
 
-## How to Run with VS Code Live Server
+## Technologies Used
+- HTML
+- CSS
+- Bootstrap
+- PHP
+- MySQL
+- XAMPP
 
-1. Extract this folder and open `student-management-system/` in **VS Code**.
-2. Install the **Live Server** extension by Ritwick Dey (if not already installed).
-3. Right-click `index.html` (or `login.html`) and select **Open with Live Server**.
+## Database
+Database Name: `rashi_sms`
 
-## Demo Login Credentials
+Tables:
+- students
+- courses
 
-- **Email:** `admin@rashi.edu`
-- **Password:** `admin123` (or any 4+ character password for frontend demo)
+## Project Structure
+- index.php
+- login.php
+- add-student.php
+- students.php
+- edit_student.php
+- view_student.php
+- courses.php
+- profile.php
+- includes/
+- css/
+- images/
+- js/
 
-## Folder Structure
-
-```text
-student-management-system/
-├── index.html          # Admin Dashboard
-├── login.html          # Admin Login Page
-├── add-student.html    # Add New Student Form
-├── students.html       # Student Directory (Search, Filter, View, Edit, Delete, CSV Export)
-├── edit-student.html   # Edit Student Form
-├── courses.html        # Course Management (Add, Edit, Delete)
-├── profile.html        # Admin Profile & Database Table Planning
-├── database-schema.sql # Planned MySQL tables with PK/FK constraints
-├── css/
-│   └── style.css       # Custom responsive styles
-├── js/
-│   └── script.js       # Client-side CRUD, validation, search & filters
-└── images/
-    ├── admin-avatar.jpg
-    ├── campus-banner.jpg
-    └── college-crest.jpg
-```
-
-## Future PHP & MySQL Integration
-
-See `database-schema.sql` for the normalized `admins`, `courses`, and `students` schema with explicit Primary Keys and the `students.course_id → courses.course_id` Foreign Key relationship.
+## Developer
+**Rashikamai**

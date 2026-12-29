@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/includes/auth.php';
 require_once __DIR__ . '/includes/data.php';
 
 $pageTitle  = 'Dashboard';
@@ -30,10 +31,10 @@ include __DIR__ . '/includes/header.php';
       <p>Oversee student registrations, department enrollment, and academic courses from one responsive PHP portal (no database required).</p>
     </div>
     <div class="col-lg-4 d-flex flex-wrap gap-2 justify-content-lg-end">
-      <a href="add-student.php" class="btn btn-light text-primary fw-semibold">
+      <a href="add_student.php" class="btn btn-light text-primary fw-semibold">
         <i class="bi bi-person-plus me-1"></i> Add Student
       </a>
-      <a href="students.php" class="btn btn-outline-light fw-medium">View Directory</a>
+      <a href="student.php" class="btn btn-outline-light fw-medium">View Directory</a>
     </div>
   </div>
 </section>
