@@ -59,3 +59,20 @@ All major modules have been implemented:
 - Admin Profile
 
 The application is integrated with a MySQL database and tested locally using XAMPP.
+
+## Project Screenshots
+
+### Dashboard
+![Dashboard](Dashboard.png)
+
+### Student List
+![Student List](Student-List.png)
+
+### Courses
+![Courses](Courses.png)
+
+### Marks Management
+![Marks Management](Marks-Management.png)
+
+### Admin Profile
+![Admin Profile](Admin-Profile.png)
