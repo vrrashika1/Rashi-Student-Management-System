@@ -1,6 +1,7 @@
+
 -- ============================================================
 -- Rashi - Student Management System
--- Future MySQL Database Schema Plan (NOT used today)
+-- MySQL Database Schema
 -- ============================================================
 
 CREATE DATABASE IF NOT EXISTS rashi_student_management
@@ -8,6 +9,8 @@ CREATE DATABASE IF NOT EXISTS rashi_student_management
   COLLATE utf8mb4_unicode_ci;
 
 USE rashi_student_management;
+
+-- ADMIN TABLE
 
 CREATE TABLE admins (
   admin_id INT UNSIGNED NOT NULL AUTO_INCREMENT,
@@ -19,6 +22,8 @@ CREATE TABLE admins (
   UNIQUE KEY uq_admins_email (email)
 ) ENGINE=InnoDB;
 
+-- COURSES TABLE
+
 CREATE TABLE courses (
   course_id INT UNSIGNED NOT NULL AUTO_INCREMENT,
   course_name VARCHAR(120) NOT NULL,
@@ -29,6 +34,8 @@ CREATE TABLE courses (
   PRIMARY KEY (course_id),
   UNIQUE KEY uq_courses_code (course_code)
 ) ENGINE=InnoDB;
+
+-- STUDENTS TABLE
 
 CREATE TABLE students (
   student_id INT UNSIGNED NOT NULL AUTO_INCREMENT,
@@ -53,4 +60,22 @@ CREATE TABLE students (
     FOREIGN KEY (course_id) REFERENCES courses (course_id)
     ON UPDATE CASCADE
     ON DELETE RESTRICT
+) ENGINE=InnoDB;
+
+-- MARKS TABLE
+
+CREATE TABLE marks (
+  id INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  student_id INT UNSIGNED NOT NULL,
+  subject VARCHAR(100) NOT NULL,
+  total_marks INT NOT NULL DEFAULT 100,
+  obtained_marks INT NOT NULL,
+  exam_date DATE NOT NULL,
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (id),
+  KEY idx_marks_student_id (student_id),
+  CONSTRAINT fk_marks_student
+    FOREIGN KEY (student_id) REFERENCES students (student_id)
+    ON DELETE CASCADE
+    ON UPDATE CASCADE
 ) ENGINE=InnoDB;
