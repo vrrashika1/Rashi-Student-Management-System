@@ -47,3 +47,15 @@ Tables:
 
 ## Project Status
 Project Development Completed.
+## Project Status
+Project Development Completed Successfully.
+
+All major modules have been implemented:
+- Admin Login and Authentication
+- Dashboard
+- Student Management
+- Course Management
+- Marks Management (Add, Edit, Delete and View)
+- Admin Profile
+
+The application is integrated with a MySQL database and tested locally using XAMPP.
