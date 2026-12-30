@@ -1,52 +1,92 @@
 
-<nav class="navbar navbar-expand-lg navbar-dark bg-primary">
-    <div class="container">
+<?php
+$activePage = $activePage ?? 'dashboard';
 
-        <a class="navbar-brand" href="index.php">
-            Rashi Student Management
+$admin = $_SESSION['admin'] ?? [
+    'name'  => 'Admin',
+    'email' => 'admin@example.com',
+];
+
+$adminName = $admin['name'] ?? $admin['username'] ?? 'Admin';
+$adminEmail = $admin['email'] ?? 'admin@example.com';
+
+?>
+
+<aside class="sidebar" id="sidebar">
+
+    <a href="index.php" class="sidebar-brand">
+        <img src="images/college-crest.jpg" alt="Rashi crest">
+
+        <div>
+            <div class="sidebar-brand-title">Rashi SMS</div>
+            <div class="sidebar-brand-sub">College Administration</div>
+        </div>
+    </a>
+
+    <nav class="sidebar-nav" aria-label="Main navigation">
+
+        <div class="sidebar-section-label">Menu</div>
+
+        <a href="index.php" class="sidebar-link <?= $activePage === 'dashboard' ? 'active' : '' ?>">
+            <i class="bi bi-grid-1x2"></i>
+            <span>Dashboard</span>
         </a>
 
-        <button class="navbar-toggler" type="button"
-            data-bs-toggle="collapse"
-            data-bs-target="#menu">
+        <a href="students.php" class="sidebar-link <?= $activePage === 'students' ? 'active' : '' ?>">
+            <i class="bi bi-people"></i>
+            <span>Student List</span>
+        </a>
 
-            <span class="navbar-toggler-icon"></span>
+        <a href="add-student.php" class="sidebar-link <?= $activePage === 'add-student' ? 'active' : '' ?>">
+            <i class="bi bi-person-plus"></i>
+            <span>Add Student</span>
+        </a>
 
-        </button>
+        <a href="courses.php" class="sidebar-link <?= $activePage === 'courses' ? 'active' : '' ?>">
+            <i class="bi bi-journal-bookmark"></i>
+            <span>Courses</span>
+        </a>
 
-        <div class="collapse navbar-collapse" id="menu">
+        <a href="marks.php" class="sidebar-link <?= $activePage === 'marks' ? 'active' : '' ?>">
+            <i class="bi bi-award"></i>
+            <span>Marks Entry</span>
+        </a>
 
-            <ul class="navbar-nav ms-auto">
+        <div class="sidebar-section-label mt-3">Account</div>
 
-                <li class="nav-item">
-                    <a class="nav-link" href="index.php">Dashboard</a>
-                </li>
+        <a href="profile.php" class="sidebar-link <?= $activePage === 'profile' ? 'active' : '' ?>">
+            <i class="bi bi-person-badge"></i>
+            <span>Admin Profile</span>
+        </a>
 
-                <li class="nav-item">
-                    <a class="nav-link" href="students.php">Student List</a>
-                </li>
+        <a href="logout.php" class="sidebar-link">
+            <i class="bi bi-box-arrow-left"></i>
+            <span>Sign Out</span>
+        </a>
 
-                <li class="nav-item">
-                    <a class="nav-link" href="add-student.php">Add Student</a>
-                </li>
+    </nav>
 
-                <li class="nav-item">
-                    <a class="nav-link" href="edit_student.php">Edit Student</a>
-                </li>
+    <div class="sidebar-footer">
+        <div class="d-flex align-items-center gap-2">
 
-                <li class="nav-item">
-                    <a class="nav-link" href="courses.php">Courses</a>
-                </li>
+            <img src="images/admin-avatar.jpg"
+                 alt="Admin portrait"
+                 width="34"
+                 height="34"
+                 class="rounded-circle border"
+                 style="object-fit:cover;">
 
-                <li class="nav-item">
-                    <a class="nav-link" href="profile.php">Admin Profile</a>
-                </li>
+            <div class="overflow-hidden">
+                <div class="small fw-semibold text-truncate">
+                    <?= htmlspecialchars($adminName) ?>
+                </div>
 
-                <li class="nav-item">
-                    <a class="nav-link" href="logout.php">Sign Out</a>
-                </li>
+                <div class="text-muted text-truncate" style="font-size:0.74rem;">
+                    <?= htmlspecialchars($adminEmail) ?>
+                </div>
+            </div>
 
-            </ul>
         </div>
     </div>
-</nav>
+
+</aside>
